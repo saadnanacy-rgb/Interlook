@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>انترلوك ش البدري</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="انترلوك">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f766e">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--g:#0f766e;--bg:#f1f5f4;--c:#fff;--t:#0f172a;--m:#64748b;--r:#dc2626;--l:#e2e8f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1211;--c:#16201f;--t:#f1f5f9;--m:#94a3b8;--l:#26332f}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
+header{background:var(--g);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0 0 10px;font-size:20px}
+.sm{display:flex;gap:6px;flex-wrap:wrap}.sm div{flex:1 1 30%;background:rgba(255,255,255,.16);border-radius:10px;padding:8px;text-align:center;font-size:12px}
+.sm b{display:block;font-size:16px;margin-top:2px}
+main{padding:12px}
+.q{width:100%;padding:12px;border:1px solid var(--l);border-radius:12px;font-size:16px;background:var(--c);color:var(--t);margin-bottom:10px}
+.cd{background:var(--c);border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.hd{padding:14px;font-size:16px}.ch{display:flex;gap:6px;margin-top:10px}.ch span{flex:1;border-radius:10px;padding:7px 2px;text-align:center;font-size:11px;color:var(--m);background:var(--bg)}.ch b{display:block;font-size:15px;color:var(--t);margin-top:3px}.c0 b{color:#b45309}.c2 b{color:var(--g)}.c3 b{color:var(--r)}.c3.ok b{color:var(--g)}
+.bd{padding:0 14px 12px;border-top:1px solid var(--l)}
+.rw{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--l);font-size:15px}
+.rw span:last-child{font-weight:700}.rw.e span:last-child{color:var(--r)}
+.bd i{display:block;padding:10px 0;color:var(--m)}
+.bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid var(--l);background:var(--c);color:var(--t)}
+.pr{background:var(--g);color:#fff;border-color:var(--g)}.dn{color:var(--r);border-color:var(--r)}
+.fab{position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--g);color:#fff;border:0;border-radius:30px;padding:14px 20px;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:4}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;border-radius:0;padding:14px 4px;background:none;color:var(--m);font-size:15px}
+nav button.on{color:var(--g);font-weight:700;box-shadow:inset 0 3px 0 var(--g)}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:10}
+.md{background:var(--c);width:100%;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.md h3{margin:0 0 10px}.md label{display:block;font-size:13px;color:var(--m);margin-bottom:10px}
+.md input{display:block;width:100%;margin-top:4px;padding:12px;font-size:17px;border:1px solid var(--l);border-radius:10px;background:var(--bg);color:var(--t)}
+.big{display:block;width:100%;margin-bottom:10px;padding:16px;text-align:right;font-size:16px}
+</style></head><body>
+<header><h1>🧱 انترلوك ش البدري</h1><div class="sm" id="sm"></div></header>
+<main id="mn"></main>
+<nav><button onclick="go(0)">الدفعات</button><button onclick="go(1)">المصروفات</button><button onclick="go(2)">التقارير</button></nav>
+<script>
+const K='interlock_v1';
+const seed=()=>{const d='2026-12-10',P=[['م عبد العزيز طعيمه',15400],['د محمد سامى',10000],['ا محمد الشيخ',10000],['منزل الحاج سند سلام',10000],['منزل الحاج صلاح سليم',10000],['منزل الحاج ذكى علام',10000],['ا عبد الفتاح خميس',6000],['ا خالد علام',10000],['منزل الحاج على حسين',5000],['ا انور',10000],['ا عصام',10000],['منزل الحاج عبد الرافع رزق',10210],['م /ايمن',5000],['ام رشا',10750],['ا /على حسن',8000],['الحاج بسيونى دنيا',14400]];
+return{people:P.map(([n,a])=>({id:uid(),name:n,pays:[{id:uid(),a,d}]})),exps:[{id:uid(),t:'عربون انترلوك',a:50000,d}]}};
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+let S=JSON.parse(localStorage.getItem(K)||'null')||seed(),T=0,Q='',O=new Set();
+const $=s=>document.querySelector(s),db=()=>localStorage.setItem(K,JSON.stringify(S));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US'),fd=d=>d?d.split('-').reverse().join('/'):'—';
+const tot=p=>p.pays.reduce((s,y)=>s+y.a,0),pm=p=>p.pm||S.price||220,due=p=>p.area>0?Math.round(p.area*pm(p)*100)/100:(p.due||0),TA=()=>S.people.reduce((s,p)=>s+(p.area||0),0),rem=p=>due(p)-tot(p),TD=()=>S.people.reduce((s,p)=>s+due(p),0),TP=()=>S.people.reduce((s,p)=>s+tot(p),0),TE=()=>S.exps.reduce((s,e)=>s+e.a,0);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const byDate=(a,b)=>(a.d||'').localeCompare(b.d||'');
+
+function form(t,fs,ok,del){const m=document.createElement('div');m.className='mo';
+m.innerHTML=`<div class="md"><h3>${t}</h3>${fs.map((f,i)=>`<label>${f.l}<input id="f${i}" type="${f.t||'text'}" ${f.t=='number'?'inputmode="decimal"':''} value="${esc(f.v??'')}"></label>`).join('')}<div class="bt"><button class="pr" id="ok">حفظ</button>${del?'<button class="dn" id="dl">حذف</button>':''}<button id="ca">إلغاء</button></div></div>`;
+document.body.appendChild(m);const cl=()=>m.remove();
+m.onclick=e=>{if(e.target==m)cl()};m.querySelector('#ca').onclick=cl;
+m.querySelector('#ok').onclick=()=>{const v=fs.map((f,i)=>m.querySelector('#f'+i).value.trim());
+ for(let i=0;i<fs.length;i++){if(fs[i].t=='number'){if(fs[i].o&&v[i]==='')v[i]=0;else{v[i]=parseFloat(v[i]);if(!(v[i]>=0)||(!fs[i].o&&!(v[i]>0)))return alert('اكتب مبلغ صحيح')}}else if(fs[i].req&&!v[i])return alert('الحقل مطلوب')}
+ ok(v);db();cl();render()};
+if(del)m.querySelector('#dl').onclick=()=>{if(confirm('تأكيد الحذف؟')){del();db();cl();render()}}}
+
+function A(a,i,j){const p=S.people.find(x=>x.id==i);
+ if(a=='tg'){O.has(i)?O.delete(i):O.add(i);list()}
+ if(a=='addp')form('اسم جديد',[{l:'الاسم',req:1},{l:'إجمالي المساحة (م²)',t:'number',o:1},{l:'سعر المتر (فارغ = السعر العام)',t:'number',o:1},{l:'مستحق يدوي (لو لا توجد مساحة)',t:'number',o:1}],v=>S.people.push({id:uid(),name:v[0],area:v[1],pm:v[2],due:v[3],pays:[]}));
+ if(a=='en')form('تعديل البيانات',[{l:'الاسم',v:p.name,req:1},{l:'إجمالي المساحة (م²)',t:'number',o:1,v:p.area||''},{l:'سعر المتر (فارغ = السعر العام '+(S.price||220)+')',t:'number',o:1,v:p.pm||''},{l:'مستحق يدوي (لو لا توجد مساحة)',t:'number',o:1,v:p.due||''}],v=>{p.name=v[0];p.area=v[1];p.pm=v[2];p.due=v[3]},()=>S.people=S.people.filter(x=>x!=p));
+ if(a=='pay')form('دفعة جديدة — '+p.name,[{l:'المبلغ',t:'number'},{l:'تاريخ الدفع',t:'date',v:today()}],v=>{p.pays.push({id:uid(),a:v[0],d:v[1]});O.add(i)});
+ if(a=='ep'){const y=p.pays.find(x=>x.id==j);form('تعديل دفعة',[{l:'المبلغ',t:'number',v:y.a},{l:'التاريخ',t:'date',v:y.d}],v=>{y.a=v[0];y.d=v[1]},()=>p.pays=p.pays.filter(x=>x!=y))}
+ if(a=='st')statement(p);
+ if(a=='price')form('سعر المتر العام (جنيه)',[{l:'السعر',t:'number',v:S.price||220}],v=>S.price=v[0]);
+ if(a=='dueall')form('المستحق على كل فرد (يطبق على الجميع)',[{l:'المبلغ',t:'number'}],v=>S.people.forEach(q=>q.due=v[0]));
+ if(a=='adde')form('منصرف جديد',[{l:'جهة الصرف',req:1},{l:'المبلغ',t:'number'},{l:'التاريخ',t:'date',v:today()}],v=>S.exps.push({id:uid(),t:v[0],a:v[1],d:v[2]}));
+ if(a=='ee'){const e=S.exps.find(x=>x.id==i);form('تعديل منصرف',[{l:'جهة الصرف',v:e.t,req:1},{l:'المبلغ',t:'number',v:e.a},{l:'التاريخ',t:'date',v:e.d}],v=>{e.t=v[0];e.a=v[1];e.d=v[2]},()=>S.exps=S.exps.filter(x=>x!=e))}}
+
+function go(t){T=t;render()}
+function render(){
+ $('#sm').innerHTML=`<div>إجمالي المساحة<b>${fmt(Math.round(TA()*100)/100)}</b></div><div>المستحق<b>${fmt(TD())}</b></div><div>المحصّل<b>${fmt(TP())}</b></div><div>المتبقي على الأفراد<b>${fmt(Math.max(0,S.people.reduce((s,p)=>s+Math.max(0,rem(p)),0)))}</b></div><div>المنصرف<b>${fmt(TE())}</b></div><div>الرصيد<b>${fmt(TP()-TE())}</b></div>`;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.className=i==T?'on':'');
+ const m=$('#mn');
+ if(T==0){m.innerHTML=`<input class="q" placeholder="🔍 بحث بالاسم" value="${esc(Q)}" oninput="Q=this.value;list()"><div id="l"></div><button class="fab" onclick="A('addp')">+ اسم جديد</button>`;list()}
+ if(T==1)m.innerHTML=`<div class="cd"><div class="bd">${[...S.exps].sort(byDate).map(e=>`<div class="rw e" onclick="A('ee','${e.id}')"><span>${esc(e.t)}<br><small style="color:var(--m)">${fd(e.d)}</small></span><span>${fmt(e.a)}</span></div>`).join('')||'<i>لا يوجد منصرف</i>'}</div></div><button class="fab" onclick="A('adde')">+ منصرف</button>`;
+ if(T==2)m.innerHTML=`<button class="big pr" onclick="repImg()">🖼️ التقرير العام كصورة</button><button class="big pr" onclick="repXls()">📊 التقرير العام كملف إكسل</button><button class="big pr" onclick="A('price')">💲 سعر المتر العام: ${S.price||220} جنيه</button><button class="big" onclick="A('dueall')">🎯 تحديد المبلغ المستحق للجميع</button><button class="big" onclick="bak()">💾 نسخة احتياطية (JSON)</button><button class="big" onclick="$('#rs').click()">♻️ استرجاع نسخة احتياطية</button><input id="rs" type="file" accept=".json" hidden onchange="rst(this)"><p style="color:var(--m);font-size:13px">كشف حساب كل شخص كصورة من زر «كشف صورة» داخل بطاقته.</p>`}
+const chips=p=>{const r=rem(p),d=due(p);return `<span class="c0">📐 المساحة<b>${p.area>0?fmt(p.area):'—'}</b></span><span class="c1">💰 المستحق<b>${d?fmt(d):'—'}</b></span><span class="c2">✅ المدفوع<b>${fmt(tot(p))}</b></span><span class="c3${r<0?' ok':''}">${r<0?'🔼 زيادة':'⏳ المتبقي'}<b>${d?fmt(Math.abs(r)):'—'}</b></span>`};
+function list(){$('#l').innerHTML=S.people.filter(p=>p.name.includes(Q)).map(p=>{const o=O.has(p.id);
+ return `<div class="cd"><div class="hd" onclick="A('tg','${p.id}')"><b>${esc(p.name)}</b><div class="ch">${chips(p)}</div></div>`+(o?`<div class="bd">${[...p.pays].sort(byDate).map(y=>`<div class="rw" onclick="A('ep','${p.id}','${y.id}')"><span>${fd(y.d)}</span><span>${fmt(y.a)}</span></div>`).join('')||'<i>لا توجد دفعات</i>'}<div class="bt"><button class="pr" onclick="A('pay','${p.id}')">+ دفعة</button><button onclick="A('st','${p.id}')">كشف صورة</button><button onclick="A('en','${p.id}')">تعديل الاسم</button></div></div>`:'')+'</div>'}).join('')||'<p style="text-align:center;color:var(--m)">لا نتائج</p>'}
+
+async function saveF(blob,fn){const f=new File([blob],fn,{type:blob.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fn});return}catch(e){if(e.name=='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}
+
+function shot(title,cols,w,rows,foot,fn){const W=1000,P=40,R=58,H=130+(rows.length+1+foot.length)*R+P,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.direction='rtl';x.textAlign='right';x.textBaseline='middle';
+ x.fillStyle='#0f766e';x.fillRect(0,0,W,100);x.fillStyle='#fff';x.font='bold 36px Arial,Tahoma';x.fillText(title,W-P,50);
+ x.font='22px Arial,Tahoma';x.textAlign='left';x.fillText(fd(today()),P,50);x.textAlign='right';
+ const xs=[];let cx=W-P;w.forEach(k=>{xs.push(cx);cx-=k*(W-2*P)});
+ let y=115;const row=(cells,bg,col,fw)=>{x.fillStyle=bg;x.fillRect(P,y,W-2*P,R);x.fillStyle=col;x.font=fw+' 27px Arial,Tahoma';
+  if(cells.h){x.fillText(cells.h,W-P-14,y+R/2)}else cells.forEach((t,i)=>x.fillText(t,xs[i]-14,y+R/2,w[i]*(W-2*P)-20));y+=R};
+ row(cols,'#d1e7e4','#0f172a','bold');
+ rows.forEach((r,i)=>row(r,r.h?'#fde68a':i%2?'#f1f5f4':'#fff','#0f172a',r.h?'bold':''));
+ foot.forEach(f=>row(f,'#0f766e','#fff','bold'));
+ c.toBlob(b=>saveF(b,fn+'.png'),'image/png')}
+
+function statement(p){shot('كشف حساب: '+p.name,['التاريخ','المبلغ'],[.5,.5],[...p.pays].sort(byDate).map(y=>[fd(y.d),fmt(y.a)]),(p.area>0?[['المساحة (م²)',fmt(p.area)],['سعر المتر',fmt(pm(p))]]:[]).concat(due(p)?[['المبلغ المستحق',fmt(due(p))]]:[],[['إجمالي المدفوع',fmt(tot(p))]],due(p)?[[rem(p)<0?'زيادة':'المتبقي عليه',fmt(Math.abs(rem(p)))]]:[]),'كشف-'+p.name)}
+function repImg(){const r=S.people.map(p=>[p.name,p.area>0?fmt(p.area):'—',due(p)?fmt(due(p)):'—',fmt(tot(p)),due(p)?fmt(rem(p)):'—']);
+ r.push({h:'المنصرف (جهة الصرف / المبلغ / التاريخ)'});[...S.exps].sort(byDate).forEach(e=>r.push([e.t,fmt(e.a),fd(e.d)]));
+ shot('التقرير العام — انترلوك ش البدري',['الاسم','المساحة','المستحق','المدفوع','المتبقي'],[.3,.15,.18,.18,.19],r,[['إجمالي المساحة',fmt(TA())],['إجمالي المستحق',fmt(TD())],['إجمالي المحصّل',fmt(TP())],['إجمالي المنصرف',fmt(TE())],['الرصيد',fmt(TP()-TE())]],'التقرير-العام')}
+function repXls(){const wb=XLSX.utils.book_new(),add=(n,a,w)=>{const s=XLSX.utils.aoa_to_sheet(a);s['!cols']=w.map(k=>({wch:k}));XLSX.utils.book_append_sheet(wb,s,n)};
+ add('الإجماليات',[['الاسم','المساحة م²','سعر المتر','المبلغ المستحق','المدفوع','المتبقي عليه','عدد الدفعات'],...S.people.map(p=>[p.name,p.area||'',p.area>0?pm(p):'',due(p),tot(p),due(p)?rem(p):'',p.pays.length]),[],['الإجمالي',TA(),'',TD(),TP(),'',''],['إجمالي المنصرف',TE()],['الرصيد',TP()-TE()]],[30,12,12,16,14,14,14]);
+ add('الدفعات',[['الاسم','المبلغ','تاريخ الدفع'],...S.people.flatMap(p=>[...p.pays].sort(byDate).map(y=>[p.name,y.a,fd(y.d)]))],[30,14,14]);
+ add('المنصرف',[['جهة الصرف','المبلغ','التاريخ'],...[...S.exps].sort(byDate).map(e=>[e.t,e.a,fd(e.d)])],[30,14,14]);
+ wb.Workbook={Views:[{RTL:true}]};
+ saveF(new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'التقرير-العام.xlsx')}
+function bak(){saveF(new Blob([JSON.stringify(S)],{type:'application/json'}),'نسخة-احتياطية.json')}
+function rst(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.people||!d.exps)throw 0;if(confirm('سيتم استبدال البيانات الحالية. متأكد؟')){S=d;db();render()}}catch(e){alert('ملف غير صالح')}})}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
